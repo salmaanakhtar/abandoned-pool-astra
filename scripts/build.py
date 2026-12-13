@@ -61,11 +61,13 @@ tex.inputs['W'].driver_add('default_value').driver.expression='frame/65'
 bump=nt.nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.23;bump.inputs['Distance'].default_value=.033
 nt.links.new(tex.outputs[0],bump.inputs['Height']);nt.links.new(bump.outputs[0],water.inputs['Normal'])
 groups={};panels=[]
+door=None
 def face(k,vs,uv=None,g=None):
+ if door:g=door
  g=g or ('detail' if k not in ['glass','water','iron','yard'] else k)
  verts,faces,keys,uvs=groups.setdefault(g,([],[],[],[]));i=len(verts)
  verts.extend(vs);faces.append(tuple(range(i,i+len(vs))));keys.append(k)
- if g=='detail':
+ if g=='detail' or door:
   norm=(V(vs[1])-V(vs[0])).cross(V(vs[2])-V(vs[0]))
   axis=max(range(3),key=lambda i:abs(norm[i]))
   uv=[((v[1] if axis==0 else v[0])*.35,(v[1] if axis==2 else v[2])*.35) for v in vs]
@@ -169,12 +171,53 @@ for x in range(-15,15):
      a=-.477+j*.238
      face('glass',[point(a,-.48),point(a+.24,-.48),point(a+R(.02,.22),R(-.43,-.05))])
 # lockers, doors and perimeter benches
-for x in [-12.5,2.5,12.5]:
+for x in [-12.5,2.5,11.96]:
  for j in range(8):
   a=x+(j-3.5)*.42
-  box('iron',(a,8.68,1),(.414,.62,2));box(pick(['teal','teal','slate','rust']),(a,8.35,1),(.39,.044,1.91))
+  box('slate',(a,8.97,1),(.414,.04,2))
+  for side in [-1,1]:box('iron',(a+side*.198,8.66,1),(.018,.58,2))
+  for z in [.024,.37,1.62,1.976]:box('slate',(a,8.66,z),(.378,.58,.048))
+  rod('rail',(a-.19,8.63,1.508),(a+.19,8.63,1.508),.014)
+  if j%3==1:
+   for i in range(3):box(['cream','teal','cream'][i],(a,8.644,.424+i*.061),(.32,.384,.06))
+  if j%3==2:
+   rod('teal',(a,8.54,1.644),(a,8.54,1.831),.051,N=14)
+   rod('cream',(a,8.54,1.831),(a,8.54,1.866),.033)
+  door='Locker_'+str(len([g for g in groups if g.startswith('Locker_')]))
+  box(pick(['teal','teal','slate','rust']),(a,8.35,1),(.39,.04,1.91))
   for z in [1.69,1.75,1.81,.23,.29]:box('black',(a,8.325,z),(.23,.012,.022))
-  box('rail',(a+.127,8.31,1.13),(.04,.045,.13))
+  box('rail',(a+.127,8.309,1.13),(.04,.045,.13))
+  door=None
+  for z in [.16,1.82]:rod('rail',(a-.195,8.35,z),(a-.195,8.35,z+.11),.016)
+# Maintenance gallery with cantilever supports, tread plates and safety rails
+for y in [6.62,8.12]:
+ box('iron',(0,y,3.345),(29.8,.105,.19))
+ box('rust',(0,y,3.25),(29.8,.16,.036))
+for x in [-14.8,-10,-5,0,5,10,14.8]:
+ box('iron',(x,7.73,3.16),(.145,2.46,.15))
+ rod('rust',(x,8.55,2.26),(x,6.68,3.1),.066)
+ box('iron',(x,8.61,2.3),(.2,.28,.23))
+for j in range(60):
+ x=-14.75+j*.5
+ box('slate',(x,7.37,3.467),(.496,1.59,.066))
+ for y in [6.69,8.05]:rod('rail',(x,y,3.5),(x,y,3.507),.021)
+def fence(a,b,n):
+ a,b=V(a),V(b)
+ for j in range(n+1):
+  v=a.lerp(b,j/n);rod('rust',v,v+V((0,0,1.04)),.029)
+ for h in [.5,1.04]:
+  v=V((0,0,h));rod('ochre' if h>1 else 'ironrail',a+v,b+v,.034)
+mat('ironrail',(.12,.13,.11))
+fence((-14.9,6.62,3.5),(13.74,6.62,3.5),24)
+fence((-14.9,8.12,3.5),(14.9,8.12,3.5),25)
+for x in [13.74,14.92]:
+ rod('slate',(x,.66,.04),(x,6.62,3.38),.081)
+ fence((x,.62,.175),(x,6.62,3.5),10)
+for j in range(20):
+ y=.77+j*.3;z=(j+1)*.175
+ box('iron',(14.33,y,z-.035),(1.22,.298,.07))
+ box('ochre',(14.33,y-.124,z+.002),(1.22,.045,.004))
+ for x in [13.76,14.90]:box('slate',(x,y,z-.118),(.08,.125,.17))
 for x in [-7.5,-2.5,7.5]:
  for j in [-1,1]:
   box('iron',(x+j*.51,8.93,1.28),(1,.14,2.56))
@@ -187,6 +230,7 @@ for x in [-7.5,-2.5,7.5]:
 # fractured ceramic and litter
 for j in range(1750):
  x,y=R(-14.88,14.88),R(-8.86,8.86)
+ if x>13.6 and .52<y<6.73:continue
  if abs(x)<12.31 and abs(y)<6.55:continue
  if (x>11.9 and x<13.1 and abs(y)<6) or y>7.55 or (abs(y)>8.37 and abs((x+2.5)%5-2.5)<.35):continue
  if any(abs(x-u)<.49 and abs(y-v)<.48 for u,v in [(-8,6.4),(9,6.4),(-9,-6.4),(7,-6.4)]):continue
@@ -256,6 +300,9 @@ for layer in range(3):
 objects={}
 for g,(vs,fs,ks,uv) in groups.items():
  mesh=b.data.meshes.new(g);mesh.from_pydata(vs,[],fs);mesh.update();o=obj(g,mesh);objects[g]=o
+ if g.startswith('Locker_'):
+  pivot=V((min(v[0] for v in vs),8.35,0))
+  mesh.transform(__import__('mathutils').Matrix.Translation(-pivot));o.location=pivot
  keys=list(dict.fromkeys(ks))
  for k in keys:mesh.materials.append(mats[k])
  mesh.polygons.foreach_set('material_index',[keys.index(k) for k in ks])

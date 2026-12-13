@@ -11,11 +11,16 @@ svg{width:44px;color:#e4f5a3}h1{font:bold clamp(75px,11vw,170px)/.9 Arial,sans-s
 button span{font:22px/14px Arial}kbd{display:inline-block;border:1px solid #ffffff80;border-radius:4px;padding:5px 7px;margin:0 6px 0 14px}#dot{display:none;position:fixed;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#fff9}
 .play main,.play #still,[hidden]{display:none}.play #dot{display:block}#pause{position:fixed;top:20px;right:20px;padding:14px;display:none}
 @media(pointer:coarse){.play #pause{display:block}}@media(max-width:750px){footer{align-items:flex-start;flex-direction:column-reverse}.line{gap:8px}kbd{margin-left:2px}header{font-size:9px}}
+#action,#sound{position:fixed;background:#0b1b1bee;color:#e4f5a3;border:1px solid #e4f5a355;padding:13px 16px}
+#action{bottom:12%;left:50%;transform:translateX(-50%);white-space:nowrap}
+#sound{right:5vw;top:13vh;font-size:10px}
+.play #sound{display:none}
+@media(pointer:coarse){.play #sound{display:flex;top:20px;left:18px;right:auto}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
-<body><canvas></canvas><img id="still" src="cover.jpg" alt="">
+<body><canvas></canvas><img id="still" src="cover.jpg?v=2" alt="">
 <main><header><div class="line"><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="3"><path id="wave" d="M1 6q6-7 12-1t11 0Q30-1 36 5t11 0"/><use href="#wave" y="10"/><use href="#wave" y="20"/></svg>Municipal baths</div><div>Pool &nbsp; 03 &nbsp; / &nbsp; 1978</div></header>
 <section><div class="label">Abandoned natatorium</div><h1>ASTRA</h1>
-<footer><button disabled id="enter">Loading hall</button><div id="keys"><kbd>W A S D</kbd> Move <kbd>Mouse</kbd> Look <kbd>Esc</kbd> Pause</div></footer></section></main>
-<div id="dot"></div><button id="pause">Pause</button><script type="module" src="main.js"></script></body></html>
+<footer><button disabled id="enter">Loading hall</button><div id="keys"><kbd>W A S D</kbd> Move <kbd>Mouse</kbd> Look <kbd>E</kbd> Interact <kbd>M</kbd> Sound <kbd>Esc</kbd> Pause</div></footer></section></main>
+<button id="action" hidden></button><button id="sound" aria-pressed="true">Sound on</button><div id="dot"></div><button id="pause">Pause</button><script type="module" src="main.js?v=2"></script></body></html>
 

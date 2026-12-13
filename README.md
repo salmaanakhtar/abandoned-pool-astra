@@ -4,7 +4,13 @@
 
 ![Baku Cycles render](site/cover.jpg)
 
-Click **Enter pool** to capture the pointer. Move with WASD, look with the mouse and press Escape to pause. On touchscreens drag the left half to walk and the right half to look. The playable route follows the deck around the basin. The windows, deck edge, lockers, benches, starting blocks, ladders and columns constrain movement.
+Click **Enter pool** to capture the pointer. Use **WASD** to walk, the **mouse** to look, **E** to interact, **M** to mute and **Escape** to pause. On touchscreens, drag the left half to walk, drag the right half to look and tap the interaction prompt.
+
+- Approach any of the four ladders and press **E** to descend. Wade across the basin and use any ladder to get out.
+- Aim at one of the 24 lockers below the gallery and press **E**. Leave room for the door to swing. Aim at the door or into its compartment to close it.
+- Walk past the starting blocks at the mural end. Take the yellow-edged stairs to the catwalk and return by the same route.
+- The browser synthesizes wind, drips, footsteps, metallic impacts, creaks and splashes with Web Audio. Sound starts on entry and pauses with the walkthrough.
+- The sunbeams use the exported glazing mask and 88 volume samples per desktop ray, or 44 on touch devices. Water uses the same scattering calculation as the hall.
 
 ## Run locally
 
