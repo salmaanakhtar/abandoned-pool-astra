@@ -1,0 +1,4 @@
+*.blend1
+work/
+scripts/maps/
+__pycache__/
